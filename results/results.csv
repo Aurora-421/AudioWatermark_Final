@@ -1,0 +1,125 @@
+﻿sample,duration_s,snr_embed_db,capacity_bit,payload_bit,redundancy,embed_time_s,extract_time_s,group,attack,is_baseline,success,success_text,ber_percent,raw_bit_ber_percent,offset_used,erased_ratio,extracted
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.46,无攻击,原始（未攻击）,1,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.48,噪声,AWGN 30 dB,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.48,噪声,AWGN 20 dB,0,1,Hello_BIT,0.0,0.0,2,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.47,噪声,AWGN 15 dB,0,1,Hello_BIT,0.0,0.0,1,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.5,重采样,重采样 22050 Hz,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.46,重采样,重采样 11025 Hz,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.49,重采样,重采样 8000 Hz,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.48,重量化,重量化 8 bit,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.49,重量化,重量化 24 bit,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.47,滤波,低通 4 kHz,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.49,滤波,低通 500 Hz,0,1,Hello_BIT,0.0,0.0,3,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.58,滤波,高通 200 Hz,0,1,Hello_BIT,0.0,0.0,0,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.5,幅度,幅度×0.8,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.55,幅度,幅度×1.2,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.47,回声,回声 50ms/5%,0,1,Hello_BIT,0.0,0.89,4,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.79,回声,回声 300ms/40%,0,0,,100.0,52.68,0,0.0,
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.69,裁剪,裁剪 10%,0,0,,100.0,48.21,0,0.0,
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.68,裁剪,裁剪 20%,0,0,,100.0,48.21,0,0.0,
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.58,裁剪,裁剪 30%,0,0,,100.0,41.07,0,0.0,
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.51,平移,平移 5 点,0,1,Hello_BIT,0.0,0.0,0,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.51,平移,平移 10 点,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.51,平移,平移 50 点,0,1,Hello_BIT,0.0,0.0,44,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.49,平移,平移 150 点,0,1,Hello_BIT,0.0,0.0,144,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.55,MP3,MP3 128 kbps,0,1,Hello_BIT,0.0,1.79,1109,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.67,MP3,MP3 112 kbps,0,0,,100.0,7.14,0,0.0,
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.65,MP3,MP3 64 kbps,0,0,,100.0,55.36,0,0.0,
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.65,MP3,MP3 32 kbps,0,0,,100.0,49.11,0,0.0,
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.45,MP3+时延补偿,MP3 128k + 时延补偿,0,1,Hello_BIT,0.0,1.79,3,0.0,Hello_BIT
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.66,MP3+时延补偿,MP3 64k + 时延补偿,0,0,,100.0,47.32,0,0.0,
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.67,MP3+时延补偿,MP3 32k + 时延补偿,0,0,,100.0,53.57,0,0.0,
+female_speech.wav,5.0,27.44,428,112,2,0.08,0.72,真实场景,微信式二次压缩,0,0,,100.0,49.11,0,0.024,
+long_audio.wav,30.0,27.35,2580,112,5,0.28,1.39,无攻击,原始（未攻击）,1,1,Hello_BIT,0.0,0.0,3,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,1.67,噪声,AWGN 30 dB,0,1,Hello_BIT,0.0,0.0,2,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,1.95,噪声,AWGN 20 dB,0,1,Hello_BIT,0.0,0.0,0,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,3.17,噪声,AWGN 15 dB,0,1,Hello_BIT,0.0,0.0,0,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,3.27,重采样,重采样 22050 Hz,0,1,Hello_BIT,0.0,0.0,3,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,2.69,重采样,重采样 11025 Hz,0,1,Hello_BIT,0.0,0.0,3,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,3.31,重采样,重采样 8000 Hz,0,1,Hello_BIT,0.0,0.0,3,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,2.93,重量化,重量化 8 bit,0,1,Hello_BIT,0.0,0.0,3,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,3.13,重量化,重量化 24 bit,0,1,Hello_BIT,0.0,0.0,3,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,3.52,滤波,低通 4 kHz,0,1,Hello_BIT,0.0,0.0,3,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,3.4,滤波,低通 500 Hz,0,1,Hello_BIT,0.0,0.0,0,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,6.54,滤波,高通 200 Hz,0,0,,100.0,55.36,0,0.0,
+long_audio.wav,30.0,27.35,2580,112,5,0.28,3.24,幅度,幅度×0.8,0,1,Hello_BIT,0.0,0.0,3,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,3.37,幅度,幅度×1.2,0,1,Hello_BIT,0.0,0.0,3,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,3.42,回声,回声 50ms/5%,0,1,Hello_BIT,0.0,0.0,3,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,6.48,回声,回声 300ms/40%,0,0,,100.0,68.75,0,0.0,
+long_audio.wav,30.0,27.35,2580,112,5,0.28,5.66,裁剪,裁剪 10%,0,0,,100.0,46.43,0,0.0,
+long_audio.wav,30.0,27.35,2580,112,5,0.28,4.94,裁剪,裁剪 20%,0,0,,100.0,50.0,0,0.0,
+long_audio.wav,30.0,27.35,2580,112,5,0.28,4.4,裁剪,裁剪 30%,0,0,,100.0,52.68,0,0.0,
+long_audio.wav,30.0,27.35,2580,112,5,0.28,4.08,平移,平移 5 点,0,1,Hello_BIT,0.0,0.0,8,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,3.43,平移,平移 10 点,0,1,Hello_BIT,0.0,0.0,14,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,3.31,平移,平移 50 点,0,1,Hello_BIT,0.0,0.0,54,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,3.26,平移,平移 150 点,0,1,Hello_BIT,0.0,0.0,154,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,3.41,MP3,MP3 128 kbps,0,1,Hello_BIT,0.0,0.0,1109,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,3.4,MP3,MP3 112 kbps,0,1,Hello_BIT,0.0,0.0,1100,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,3.58,MP3,MP3 64 kbps,0,1,Hello_BIT,0.0,0.0,1109,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,3.66,MP3,MP3 32 kbps,0,0,,100.0,50.0,0,0.005,
+long_audio.wav,30.0,27.35,2580,112,5,0.28,1.04,MP3+时延补偿,MP3 128k + 时延补偿,0,1,Hello_BIT,0.0,0.0,3,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,1.03,MP3+时延补偿,MP3 64k + 时延补偿,0,1,Hello_BIT,0.0,0.0,3,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,1.04,MP3+时延补偿,MP3 32k + 时延补偿,0,1,Hello_BIT,0.0,0.0,2,0.0,Hello_BIT
+long_audio.wav,30.0,27.35,2580,112,5,0.28,2.34,真实场景,微信式二次压缩,0,0,,100.0,39.29,0,0.014,
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.45,无攻击,原始（未攻击）,1,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.44,噪声,AWGN 30 dB,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.45,噪声,AWGN 20 dB,0,1,Hello_BIT,0.0,0.0,2,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.44,噪声,AWGN 15 dB,0,1,Hello_BIT,0.0,0.89,0,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.43,重采样,重采样 22050 Hz,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.44,重采样,重采样 11025 Hz,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.46,重采样,重采样 8000 Hz,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.46,重量化,重量化 8 bit,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.45,重量化,重量化 24 bit,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.44,滤波,低通 4 kHz,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.45,滤波,低通 500 Hz,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.61,滤波,高通 200 Hz,0,0,,100.0,51.79,0,0.0,
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.46,幅度,幅度×0.8,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.45,幅度,幅度×1.2,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.45,回声,回声 50ms/5%,0,1,Hello_BIT,0.0,0.0,3,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.83,回声,回声 300ms/40%,0,0,,100.0,3.57,0,0.0,
+male_speech.wav,5.0,26.73,428,112,2,0.04,1.2,裁剪,裁剪 10%,0,0,,100.0,55.36,0,0.0,
+male_speech.wav,5.0,26.73,428,112,2,0.04,1.26,裁剪,裁剪 20%,0,0,,100.0,45.54,0,0.0,
+male_speech.wav,5.0,26.73,428,112,2,0.04,1.1,裁剪,裁剪 30%,0,0,,100.0,50.0,0,0.0,
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.41,平移,平移 5 点,0,1,Hello_BIT,0.0,0.0,0,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.78,平移,平移 10 点,0,1,Hello_BIT,0.0,0.0,4,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,1.09,平移,平移 50 点,0,1,Hello_BIT,0.0,0.0,44,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,1.43,平移,平移 150 点,0,1,Hello_BIT,0.0,0.0,144,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,1.22,MP3,MP3 128 kbps,0,1,Hello_BIT,0.0,3.57,1108,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,1.29,MP3,MP3 112 kbps,0,1,Hello_BIT,0.0,1.79,1109,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,1.63,MP3,MP3 64 kbps,0,0,,100.0,59.82,0,0.0,
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.7,MP3,MP3 32 kbps,0,0,,100.0,48.21,0,0.0,
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.77,MP3+时延补偿,MP3 128k + 时延补偿,0,1,Hello_BIT,0.0,0.89,1,0.0,Hello_BIT
+male_speech.wav,5.0,26.73,428,112,2,0.04,1.4,MP3+时延补偿,MP3 64k + 时延补偿,0,0,,100.0,14.29,0,0.0,
+male_speech.wav,5.0,26.73,428,112,2,0.04,1.18,MP3+时延补偿,MP3 32k + 时延补偿,0,0,,100.0,55.36,0,0.0,
+male_speech.wav,5.0,26.73,428,112,2,0.04,0.53,真实场景,微信式二次压缩,0,0,,100.0,47.32,0,0.024,
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.36,无攻击,原始（未攻击）,1,1,Hello_BIT,0.0,0.0,1,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.37,噪声,AWGN 30 dB,0,1,Hello_BIT,0.0,0.0,1,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.36,噪声,AWGN 20 dB,0,1,Hello_BIT,0.0,0.0,1,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.36,噪声,AWGN 15 dB,0,1,Hello_BIT,0.0,0.0,0,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.37,重采样,重采样 22050 Hz,0,1,Hello_BIT,0.0,0.0,1,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.37,重采样,重采样 11025 Hz,0,1,Hello_BIT,0.0,0.0,1,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.37,重采样,重采样 8000 Hz,0,1,Hello_BIT,0.0,0.0,1,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.36,重量化,重量化 8 bit,0,1,Hello_BIT,0.0,0.0,1,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.37,重量化,重量化 24 bit,0,1,Hello_BIT,0.0,0.0,1,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.38,滤波,低通 4 kHz,0,1,Hello_BIT,0.0,0.0,1,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.37,滤波,低通 500 Hz,0,1,Hello_BIT,0.0,0.0,2,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.39,滤波,高通 200 Hz,0,1,Hello_BIT,0.0,0.0,0,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.45,幅度,幅度×0.8,0,1,Hello_BIT,0.0,0.0,1,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.46,幅度,幅度×1.2,0,1,Hello_BIT,0.0,0.0,1,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.66,回声,回声 50ms/5%,0,0,,100.0,49.11,0,0.0,
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.65,回声,回声 300ms/40%,0,0,,100.0,40.18,0,0.0,
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.71,裁剪,裁剪 10%,0,0,,100.0,51.79,0,0.0,
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.64,裁剪,裁剪 20%,0,0,,100.0,47.32,0,0.0,
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.58,裁剪,裁剪 30%,0,0,,100.0,50.89,0,0.0,
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.54,平移,平移 5 点,0,1,Hello_BIT,0.0,0.89,8,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.44,平移,平移 10 点,0,1,Hello_BIT,0.0,0.89,13,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.71,平移,平移 50 点,0,1,Hello_BIT,0.0,0.89,53,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.66,平移,平移 150 点,0,0,,100.0,47.32,0,0.0,
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.67,MP3,MP3 128 kbps,0,1,Hello_BIT,0.0,0.0,1102,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.92,MP3,MP3 112 kbps,0,1,Hello_BIT,0.0,0.89,1108,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.79,MP3,MP3 64 kbps,0,1,Hello_BIT,0.0,0.89,1108,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.55,MP3,MP3 32 kbps,0,0,,100.0,45.54,0,0.0,
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.39,MP3+时延补偿,MP3 128k + 时延补偿,0,1,Hello_BIT,0.0,0.0,1,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.63,MP3+时延补偿,MP3 64k + 时延补偿,0,1,Hello_BIT,0.0,0.0,1,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.8,MP3+时延补偿,MP3 32k + 时延补偿,0,1,Hello_BIT,0.0,0.0,0,0.0,Hello_BIT
+music_instrument.wav,5.0,27.05,428,112,2,0.04,0.73,真实场景,微信式二次压缩,0,0,,100.0,47.32,0,0.024,
