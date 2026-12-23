@@ -1,0 +1,8 @@
+{
+  "methods": [
+    {
+      "id": "audio_watermark",
+      "config": "public/methods/audio_watermark.json"
+    }
+  ]
+}
