@@ -1,0 +1,21 @@
+{
+  "id": "audio_watermark",
+  "name": "基于 SWT+DCT 相对能量量化的鲁棒音频水印系统复现",
+  "description": "将文字水印 Hello_BIT 盲嵌入 44.1kHz 单声道音频，并在压缩、加噪、重采样、裁剪等攻击后盲提取。",
+  "paper": "M. Yamni, H. Karmouni, M. Sayyouri, H. Qjidaa, Robust audio watermarking scheme based on fractional Charlier moment transform and dual tree complex wavelet transform, Expert Systems with Applications 203 (2022) 117325.",
+  "code_url": "https://github.com/Aurora-421/AudioWatermark_Final",
+  "entry": "app.py",
+  "input": {
+    "audio_file": "WAV/FLAC/MP3，44.1kHz 单声道，建议≥0.2s",
+    "watermark_text": "字符串，如 Hello_BIT"
+  },
+  "parameters": {
+    "step": 0.08,
+    "max_offset": 2048
+  },
+  "output": {
+    "watermarked_audio": "WAV",
+    "extracted_text": "字符串/JSON"
+  },
+  "online_url": "http://123.249.8.47:8501"
+}
