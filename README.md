@@ -1,109 +1,80 @@
-# 鲁棒音频水印嵌入与提取系统（Robust Audio Watermarking）
+# 基于 SWT+DCT 相对能量量化的鲁棒音频水印系统复现
 
-北京理工大学《语音识别与合成》课程大作业：复现论文  
-M. Yamni, H. Karmouni, M. Sayyouri, H. Qjidaa,  
-*Robust audio watermarking scheme based on fractional Charlier moment transform and dual tree complex wavelet transform*,  
-Expert Systems with Applications 203 (2022) 117325.
+## 1. 小组与项目
 
----
+| 选题名称 | 基于 SWT+DCT 相对能量量化的鲁棒音频水印系统复现 |
+| 成员 | 冯一萱（GitHub: Aurora-421）、张译月；分工：冯一萱负责前端系统、实验评估、报告统稿与材料整理；张译月负责核心算法复现、同步与纠错模块及云端部署 |
+| 方法 ID | audio_watermark |
+| 本组仓库与提交分支 | https://github.com/Aurora-421/AudioWatermark_Final ，分支 main |
 
-## 1. 项目简介
+本组方法面向音频版权保护，将文字水印（如 `Hello_BIT`）盲嵌入 44.1kHz 单声道音频，并在压缩、加噪、重采样、裁剪等攻击后盲提取。适用于 WAV/FLAC/MP3 音频素材，目标是在 SNR > 20 dB 不可感知前提下，实现多种攻击下的稳定提取。
 
-本项目实现了一个基于变换域的鲁棒音频水印系统，支持：
+## 2. 论文与代码来源
 
-- 将文字水印 `Hello_BIT` 盲嵌入 44.1 kHz 单声道音频；
-- 在无原始音频辅助的情况下盲提取文字水印；
-- 提供 Streamlit 交互式 Web 前端；
-- 包含 31 项攻击模拟与自动化评估脚本。
+- 论文名称、作者、年份与链接：M. Yamni, H. Karmouni, M. Sayyouri, H. Qjidaa, *Robust audio watermarking scheme based on fractional Charlier moment transform and dual tree complex wavelet transform*, Expert Systems with Applications 203 (2022) 117325.
+- 使用的 baseline/开源项目及版本或提交链接：无，按论文方法自行工程复现。
+- 本组算法代码位置或源码仓库及版本链接：本仓库 `watermark_core.py`、`attacks.py`、`evaluate.py`、`app.py`；源码仓库 https://github.com/Aurora-421/AudioWatermark_Final
+- 第三方许可证与引用说明：使用 numpy、scipy、PyWavelets、soundfile、lameenc、matplotlib、streamlit，遵循各自开源许可证。
 
-### 复现策略与工程映射
+## 3. 本组实现内容
 
-原论文使用 3 级 DTCWT + FrCMT + 相对能量量化。本项目做如下等效工程映射：
-
-| 论文方法 | 本工程实现 | 说明 |
+| 功能 | 完成状态 | 实现位置与验证方式 |
 | --- | --- | --- |
-| DTCWT（3级） | **SWT**（平稳/非抽取小波变换，3级，db4） | 保持平移不变且 PyWavelets 可直接可逆实现 |
-| FrCMT | **DCT** | 正交变换，起能量集中与可逆作用 |
-| 相对能量量化 | **SWT + DCT 相对能量量化**（8份：前4份载体，后4份参考能量） | 对整体增益免疫，嵌入即精确 |
-| 提取同步 | **8bit 同步头 + 16bit 长度 + CRC-16 + 三级同步搜索** | 抵抗 MP3 编解码等固定时延与平移攻击 |
+| 文字水印嵌入/盲提取 | 已完成 | `watermark_core.py` 的 `embed` / `extract` |
+| SWT+DCT+相对能量 QIM | 已完成 | `watermark_core.py` |
+| 31 项攻击模拟 | 已完成 | `attacks.py` |
+| 批量评估与图表 | 已完成 | `evaluate.py`，输出 `results/`、`figures/` |
+| Streamlit 前端 | 已完成 | `app.py`，本地运行 `python -m streamlit run app.py` |
+| 华为云部署 | 已完成 | http://123.249.8.47:8501 |
 
-核心参数：`FS=44100`、`SEG_LEN=2048`、`N_SECTIONS=8`、`WAVELET=db4`、`LEVEL=3`、`STEP=0.08`、`REDUNDANCY_MAX=5`。
+## 4. 输入、输出与参数
 
----
+| 输入字段 | 素材类型与格式 | 必填 | 限制与说明 |
+| --- | --- | --- | --- |
+| input_file | WAV/FLAC/MP3 音频 | 是 | 44.1kHz 单声道，建议 ≥ 0.2s，5s 可承载约 21 字节水印 |
+| watermark_text | 字符串 | 是 | 如 `Hello_BIT` |
 
-## 2. 目录结构
+| 参数字段 | 类型 | 默认值与范围 | 作用 |
+| --- | --- | --- | --- |
+| step | float | 0.08 | 相对能量 QIM 量化步长 |
+| max_offset | int | 2048 | 提取同步搜索时延上限 |
 
-```text
-AudioWatermark_Final/
-├── app.py                 # Streamlit 前端
-├── watermark_core.py      # 核心水印算法（嵌入/提取/同步搜索）
-├── attacks.py             # 31 项攻击模拟
-├── evaluate.py            # 批量实验与图表生成
-├── requirements.txt       # Python 依赖
-├── data/                  # 测试音频（WAV）
-├── results/
-│   ├── results.csv        # 逐条实验数据
-│   └── summary.md         # 攻击成功率汇总表
-├── figures/
-│   ├── fig_waveform.png
-│   ├── fig_spectrum.png
-│   ├── fig_success_bar.png
-│   └── fig_ber_curves.png
-└── README.md
-```
+| 输出 | 文件类型 | 含义 |
+| --- | --- | --- |
+| watermarked_audio | WAV | 带水印音频 |
+| extracted_text | 字符串/JSON | 提取出的文字水印及 CRC 校验状态 |
 
----
+## 5. 环境与安装
 
-## 3. 环境依赖
-
-建议 Python 3.10+（Windows / Linux 均可）。
+- 已验证的操作系统：Windows 11 / Linux 均可
+- Python：3.10+
+- 主要依赖：numpy>=1.26、scipy>=1.11、PyWavelets>=1.5、soundfile>=0.12、lameenc>=1.6、matplotlib>=3.7、streamlit>=1.30
+- CPU/GPU：无需 GPU，CPU 即可；内存建议 ≥ 2GB
+- 依赖文件位置：`requirements.txt`
+- 权重下载来源：无（无需模型权重）
+- 安装命令：
 
 ```bash
 pip install -r requirements.txt
 ```
 
-`requirements.txt`：
+## 6. 启动与运行
 
-```text
-numpy>=1.26
-scipy>=1.11
-PyWavelets>=1.5
-soundfile>=0.12
-lameenc>=1.6
-matplotlib>=3.7
-streamlit>=1.30
-```
-
-说明：本项目不依赖 ffmpeg，MP3 攻击使用 `lameenc` 编码 + `soundfile` 解码。
-
----
-
-## 4. 运行方式
-
-### 4.1 启动 Web 前端
+### 6.1 启动前端
 
 ```bash
 python -m streamlit run app.py
 ```
 
-浏览器打开终端提示地址（如 `http://localhost:8501` 或 `8502`）。
+预期：浏览器打开本地地址（如 `http://localhost:8501` 或 `8502`）。
 
-操作流程：
-
-1. 选择“嵌入水印”模式，上传 `data/male_speech.wav`；
-2. 输入文字水印 `Hello_BIT`，点击“开始嵌入水印”；
-3. 查看 SNR、容量、冗余、静音份数及回读校验结果；
-4. 下载 `watermarked.wav`；
-5. 左侧切换“提取水印”，上传刚下载的 `watermarked.wav`，点击“开始提取”；
-6. 成功恢复 `Hello_BIT`，显示 CRC-16 校验通过、时延补偿点数、擦除率。
-
-### 4.2 运行批量评估
+### 6.2 运行批量评估
 
 ```bash
 python evaluate.py
 ```
 
-输出：
+预期输出：
 
 - `results/results.csv`
 - `results/summary.md`
@@ -112,48 +83,45 @@ python evaluate.py
 - `figures/fig_success_bar.png`
 - `figures/fig_ber_curves.png`
 
----
+### 6.3 在线接口
 
-## 5. 实验结果摘要
+- 华为云访问地址：`http://123.249.8.47:8501`
+- 已验证：上传音频 → 输入 `Hello_BIT` → 嵌入成功回读校验 → 下载 → 提取成功且 CRC-16 通过。
 
-- 测试样本：4 个 WAV 音频（男声、女声、长音频、纯音乐），44.1 kHz。
-- 嵌入 SNR：26.73 ~ 27.44 dB，均大于 20 dB 不可感知性要求。
-- 31 项攻击测试：
-  - 100% 通过：AWGN 15/20/30 dB、重采样 8k/11k/22k Hz、重量化 8/24 bit、低通 4k/500 Hz、幅度×0.8/1.2、平移 5/10/50 点、MP3 128 kbps。
-  - 部分通过：高通 200 Hz（50%）、回声 50ms（75%）、平移 150 点（75%）、MP3 112k（75%）、64k（50%）。
-  - 失效：裁剪 10~30%、强回声 300ms/40%、MP3 32k、微信式二次压缩。
-- 真实场景失效分析：微信式二次压缩成功率为 0%；控制变量实验显示 MP3 32k 加时延补偿后成功率由 0% 回升至 50%，说明帧同步失配是失效主因之一。
+### 6.4 首次运行示例
 
-完整数据见 `results/summary.md` 与 `figures/`。
+1. 选择“嵌入水印”模式；
+2. 上传 `data/male_speech.wav`；
+3. 输入 `Hello_BIT`；
+4. 点击“开始嵌入水印”，得到 SNR 约 26.73 dB、容量 428 bit、回读校验通过；
+5. 下载 `watermarked.wav`；
+6. 切换“提取水印”，上传 `watermarked.wav`，点击“开始提取”，应得到 `Hello_BIT` 且 CRC-16 通过。
 
----
+### 6.5 算法配置文件
 
-## 6. 华为云部署
+- 按平台要求位于 `public/methods/audio_watermark.json`（需在 Fork 仓库中补充）。
 
-- 公网访问地址：`http://123.249.8.47:8501`
-- 部署环境：
-  - 华为云 ECS，Huawei Cloud EulerOS 3
-  - Python 3.11.6
-  - 服务端口：8501
-  - 后台服务名称：`watermark`，已配置开机自启
-- 已验证流程：
-  1. 上传 `demo_5s.wav`；
-  2. 输入水印 `Hello_BIT`；
-  3. 嵌入成功，回读校验通过；
-  4. 下载 `watermarked.wav`；
-  5. 上传 `watermarked.wav` 提取，成功得到 `Hello_BIT`，CRC-16 校验通过。
+## 7. 样例与实际结果
 
----
+| 样例 | 输入链接 | 输出链接 | 参数 | 观察重点 |
+| --- | --- | --- | --- | --- |
+| male_speech | `data/male_speech.wav` | `results/results.csv`、`figures/` | 水印 `Hello_BIT`，step=0.08 | SNR 26.73dB，提取成功；31 项攻击统计见 summary.md |
 
-## 7. 仓库与网盘链接
+## 8. 验证与已知限制
 
-- GitHub 仓库：`https://github.com/Aurora-421/AudioWatermark_Final`
-- 百度网盘：通过网盘分享的文件：语音识别与合成大作业
-链接: https://pan.baidu.com/s/12v9Z1QB9-BW2q2GPSQbAVA 提取码: pnv5
+- 实际执行测试：4 个样本、31 项攻击；AWGN、重采样、重量化、低通、幅度缩放、平移≤50点、MP3 128kbps 等 100% 通过。
+- 部分通过：高通 200Hz 50%、回声 50ms 75%、平移 150 点 75%、MP3 112k 75%、64k 50%。
+- 失效：裁剪 10~30%、强回声 300ms/40%、MP3 32k、微信式二次压缩。
+- 接口状态：本地与华为云均已验证可用。
+- 已知限制：未实现 FrCMT 分数阶密钥与混沌加密；极低码率压缩和裁剪仍会失效。
+- 耗时：5 秒音频嵌入约 0.1 秒，提取约 1 秒。
 
----
+## 9. 附加文档
 
-## 8. 说明
-
-- 演示水印统一使用 `Hello_BIT`。
-- 如遇缺少依赖或音频过短提示，请按界面报错调整音频长度或水印文字长度。
+- [课程项目说明 README](README.md)
+- [实验汇总表](results/summary.md)
+- [实验结果 CSV](results/results.csv)
+- [波形图](figures/fig_waveform.png)
+- [频谱图](figures/fig_spectrum.png)
+- [成功率柱状图](figures/fig_success_bar.png)
+- [误码率折线图](figures/fig_ber_curves.png)
